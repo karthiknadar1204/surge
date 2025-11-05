@@ -20,7 +20,8 @@ app.post('/register', async (req, res) => {
   const ip = req.ip || req.connection.remoteAddress;
   const { email, name } = req.body;
 
-  if (!email || !name) return res.status(400).json({ error: 'Email and name required' });
+  if (!email || !name) 
+    return res.status(400).json({ error: 'Email and name required' });
 
   // ---- Rate limiting ----
   const rateKey = `rate:${ip}`;
